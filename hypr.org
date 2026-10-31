@@ -1105,17 +1105,9 @@ echo $! > "$PID_FILE"
 dunstify -a "Recording" "Recording started" "$msg"
 #+end_src
 
-*** TODO Workspaces (generate code)
+*** Workspaces (generate code)
 
 # goto last workspace? mod<c-^>
-
-,#+begin_src emacs-lisp :results output :tangle no
-(dotimes (i 10)
-  (let ((num (1+ i)))
-    (princ (format "bind = SUPER, %d, workspace, %d\n" num num))
-    (princ (format "bind = SUPER SHIFT, %d, moveToWorkspace, %d\n" num num))))
-#+end_src
-
 #+begin_src lua
 -- Switch workspaces with mainMod + [0-9]
 

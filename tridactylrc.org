@@ -1049,6 +1049,7 @@ bind ;/ fillcmdline hint -bfr
 
 alias join js -p JS_ARG.join("\n")
 " Make it so that if you press a key twice, it clears that entry from the clipboard
+" insert mode too (for completion e.g. in wikipedia while inserting text)
 bind yF composite hint -qpipe a outerHTML | orglink | yank
 
 " Only hint search results on Google and DDG
