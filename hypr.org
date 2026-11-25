@@ -1028,6 +1028,7 @@ esac
 -- Use $univArg per listare picker come universal argument in emacs
 
 -- grimblast record video with same keybinding?
+-- also useful to just stop gifs/video/etc... to see smth
 hl.bind("SUPER + s", hl.dsp.exec_cmd("grimblast --freeze --notify save area"))
 hl.bind("SUPER + SHIFT + s", hl.dsp.exec_cmd("grimblast --freeze --notify save screen"))
 -- nice dicotomy/mnemonic w y (copy) and p (paste)
