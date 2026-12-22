@@ -760,6 +760,7 @@ dunstctl history | jq -r '.data[][].message.data'  | xidel --input-format=html -
 # TODO: toggle
 #+begin_src lua :noweb yes
 -- hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("ssh <<alternate()>> 'WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 wayvnc 0.0.0.0' & vncviewer <<alternate()>>:0 && hyprctl keyword monitor \"eDP-1, 320x200@60, 0x0, 1\" && hyprctl dispatch submap passthrough"))
+-- hyprctl eval "hl.monitor({ output = 'eDP-1',mode = '320x200@60', position = '0x0', scale = '1' })"
 #+end_src
 
 *** Theme
@@ -934,7 +935,7 @@ hl.bind(mainMod .. " + SHIFT + backslash", hl.dsp.exec_cmd("~/.config/hypr/scrip
 counter=$(hyprctl -j monitors | jq '.[].transform')
 counter=$(( (counter+3) %4 + (counter&4) ))
 hyprctl eval "hl.config({ input = { touchdevice = { transform = $counter } } })"
-hyprctl eval "hl.monitor({ output = 'HDMI-A-2', mode = 'preferred', position = 'auto', scale = 'auto', transform = $counter })"
+hyprctl eval "hl.monitor({ output = '<<monitor()>>', mode = 'preferred', position = 'auto', scale = 'auto', transform = $counter })"
 #+end_src
 
 #+begin_src bash :tangle ~/.config/hypr/scripts/monitor_flip :shebang "#!/usr/bin/env bash" :noweb yes
