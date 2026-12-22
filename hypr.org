@@ -650,10 +650,16 @@ mpv --input-ipc-server="$SOCKET" "$url"
 For VNC, etc... Maybe Emacs/Vim as well
 #+begin_src lua
 
-hl.bind(mainMod .. " + i", hl.dsp.exec_cmd("~/.config/hypr/scripts/passthrough_notify"))
+hl.bind(mainMod .. " + i", function()
+    hl.dispatch(hl.dsp.submap("passthrough"))
+    hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/scripts/passthrough_notify"))
+end)
 hl.define_submap("passthrough", function()
     -- I in analogia con Vim
-    hl.bind(mainMod .. " + i", hl.dsp.exec_cmd("~/.config/hypr/scripts/passthrough_notify"))
+    hl.bind(mainMod .. " + i", function()
+        hl.dispatch(hl.dsp.submap("reset"))
+        hl.dispatch(hl.dsp.exec_cmd("~/.config/hypr/scripts/passthrough_notify"))
+    end)
 end)
 #+end_src
 
@@ -663,11 +669,9 @@ id_file="${XDG_RUNTIME_DIR:-/run/user/1000}/passthrough_dunst_id"
 if [ -f "$id_file" ]; then
   dunstify -C "$(cat "$id_file")" >/dev/null 2>&1
   rm -f "$id_file"
-  hyprctl dispatch submap reset
 else
   id=$(dunstify -u low -t 0 -p "Passthrough ON" "Press Win+I to exit")
   printf "%s" "$id" > "$id_file"
-  hyprctl dispatch submap passthrough
 fi
 #+end_src
 
