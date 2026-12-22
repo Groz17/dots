@@ -13,7 +13,6 @@ hyprland notifications->route them to dunstify?
 :END:
 
 ** TODO TASK LIST
-* https://github.com/hyprwm/Hyprland/pull/16493
 - [ ] bindsym $mod+s sticky toggle
 - [ ] add search image in clipboard? after using grim...
 - [ ] keybinding to go running emacs instance(s)
@@ -1273,31 +1272,33 @@ hl.workspace_rule({
 ** Plugins
 *** Hyprbars
 #+begin_src lua
-hl.config({
-    plugin = {
-        hyprbars = {
-            bar_height = 20,
-            on_double_click = "hyprctl dispatch fullscreen 1",
+if hl.plugin.hyprbars then
+    hl.config({
+        plugin = {
+            hyprbars = {
+                bar_height = 20,
+                on_double_click = "hyprctl dispatch fullscreen 1",
+            },
         },
-    },
-})
+    })
 
-hl.window_rule({
-    name = "hide-hyprbars-except-anki",
-    match = {
-        class = "negative:^(anki)$",
-    },
-    ["hyprbars:no_bar"] = true,
-})
+    hl.window_rule({
+        name = "hide-hyprbars-except-anki",
+        match = {
+            class = "negative:^(anki)$",
+        },
+        ["hyprbars:no_bar"] = true,
+    })
 
-hl.window_rule({
-    name = "anki-hyprbars",
-    match = {
-        class = "^(anki)$",
-    },
-    ["hyprbars:bar_color"] = "rgb(ADD8E6)",
-    ["hyprbars:title_color"] = "rgb(003f0f)",
-})
+    hl.window_rule({
+        name = "anki-hyprbars",
+        match = {
+            class = "^(anki)$",
+        },
+        ["hyprbars:bar_color"] = "rgb(ADD8E6)",
+        ["hyprbars:title_color"] = "rgb(003f0f)",
+    })
+end
 #+end_src
 *** Hyprglass
 #+begin_src lua
