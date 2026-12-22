@@ -389,7 +389,7 @@ bind --mode=normal <F12>rm composite js "[[" + document.URL + "][" + document.ti
 # TODO: emacs w/ consult: M-RET for new tag and TAB/S-TAB to add/delete one
 tags="$(rofi -dmenu -l 0 -p 'Add tags...')"
 [ -z "$tags" ] && exit 1;
-printf '* %s :%s:\n' "$1" "$tags" >> ~/org/bookmarks.org
+printf '* %s :%s:\n' "$1" "$tags" >> ~/org/wiki/bookmarks.org
 dunstify -a "Browser" "$1" "saved in bookmarks" 
 #+end_src
 
